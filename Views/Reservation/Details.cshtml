@@ -1,0 +1,112 @@
+﻿@model WebApplication1.Models.Reservation
+
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "User Dashboard";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+<h2>Reservation Details</h2>
+
+<div class="card shadow-sm p-3">
+    <h4 class="mb-3">Request Information</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Reservation ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Requested By</dt>
+        <dd class="col-sm-9">@Model.UserId</dd>
+
+        <dt class="col-sm-3">Organization</dt>
+        <dd class="col-sm-9">@Model.OrganizationName</dd>
+
+        <dt class="col-sm-3">Activity Title</dt>
+        <dd class="col-sm-9">@Model.ActivityTitle</dd>
+
+        <dt class="col-sm-3">Speaker</dt>
+        <dd class="col-sm-9">@Model.Speaker</dd>
+
+        <dt class="col-sm-3">Venue</dt>
+        <dd class="col-sm-9">@Model.Venue</dd>
+
+        <dt class="col-sm-3">Participants</dt>
+        <dd class="col-sm-9">@Model.Participants</dd>
+
+        <dt class="col-sm-3">Nature of Activity</dt>
+        <dd class="col-sm-9">@Model.NatureOfActivity</dd>
+
+        <dt class="col-sm-3">Date Needed</dt>
+        <dd class="col-sm-9">@Model.DateNeeded.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3">Time</dt>
+        <dd class="col-sm-9">@Model.TimeFrom.ToString(@"hh\:mm") - @Model.TimeTo.ToString(@"hh\:mm")</dd>
+
+        <dt class="col-sm-3">Purpose</dt>
+        <dd class="col-sm-9">@Model.Purpose</dd>
+
+        <dt class="col-sm-3">Equipment Needed</dt>
+        <dd class="col-sm-9">@Model.EquipmentNeeded</dd>
+
+        <dt class="col-sm-3">Source of Funds</dt>
+        <dd class="col-sm-9">@Model.SourceOfFunds</dd>
+    </dl>
+</div>
+
+<div class="card shadow-sm p-3 mt-4">
+    <h4 class="mb-3">Approval Status</h4>
+    <dl class="row">
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9">@Model.Status</dd>
+
+        @if (Model.Approvers != null && Model.Approvers.Any())
+        {
+            <dt class="col-sm-3">Approvers</dt>
+            <dd class="col-sm-9">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Decision</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var approver in Model.Approvers)
+                        {
+                            <tr>
+                                <td>@approver.Name</td>
+                                <td>
+                                    @if (approver.Decision == "Approved")
+                                    {
+                                        <span class="badge bg-success">Approved</span>
+                                    }
+                                    else if (approver.Decision == "Rejected")
+                                    {
+                                        <span class="badge bg-danger">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Pending</span>
+                                    }
+                                </td>
+                                <td>@(approver.DecisionDate?.ToString("g") ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </dd>
+        }
+
+        <dt class="col-sm-3">Approved By</dt>
+        <dd class="col-sm-9">@Model.ApprovedBy</dd>
+
+        <dt class="col-sm-3">Approval Date</dt>
+        <dd class="col-sm-9">@(Model.ApprovalDate?.ToString("g") ?? "-")</dd>
+    </dl>
+</div>
+
+
+<div class="mt-3">
+    <a asp-action="List" class="btn btn-secondary">Back to My Reservations</a>
+</div>

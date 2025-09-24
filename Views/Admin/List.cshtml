@@ -1,0 +1,108 @@
+﻿    @model List<WebApplication1.Models.Reservation>
+    @{
+        Layout = "_LayoutAdmin";
+        ViewData["Title"] = "Admin - Reservations";
+    }
+
+    @section Head {
+        <link href="~/css/admin-list.css" rel="stylesheet" asp-append-version="true" />
+    }
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">All Reservations</h2>
+
+        @if (Model == null || !Model.Any())
+        {
+            <p class="text-muted text-center">No reservations available.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle shadow-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Organization</th>
+                            <th>Activity Title</th>
+                            <th>Venue</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Select</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr data-id="@r.Id">
+                                <td>@r.OrganizationName</td>
+                                <td>@r.ActivityTitle</td>
+                                <td>@r.Venue</td>
+                                <td>@r.DateNeeded.ToShortDateString()</td>
+                                <td class="status-cell">@r.Status</td>
+                                <td>
+                                    <input type="radio" name="selected-reservation" class="select-reservation" data-reservation-id="@r.Id" />
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <!-- Approvers Section wrapped in a form for anti-forgery token -->
+        <form id="approver-form">
+            @Html.AntiForgeryToken()
+
+            <div class="approvers-container mt-5">
+                <div class="approvers-title text-center mb-3"><h5>Authorization Chain</h5></div>
+                <div class="approver-grid d-flex justify-content-between flex-wrap gap-3">
+
+                    <!-- Approver Cards -->
+                    <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Atty. Virgil B. Villanueva">
+                        <div class="status-icon mb-1"></div>
+                        <div class="approver-name fw-bold">Atty. Virgil B. Villanueva</div>
+                        <div class="approver-title text-muted mb-2">OSD Director</div>
+                        <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                        <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                    </div>
+
+                    <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Ms. Nitcy Milagros Apuhin">
+                        <div class="status-icon mb-1"></div>
+                        <div class="approver-name fw-bold">Ms. Nitcy Milagros Apuhin</div>
+                        <div class="approver-title text-muted mb-2">Department Head / Dean</div>
+                        <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                        <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                    </div>
+
+                    <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Otelia G. Moho">
+                        <div class="status-icon mb-1"></div>
+                        <div class="approver-name fw-bold">Otelia G. Moho</div>
+                        <div class="approver-title text-muted mb-2">Campus Director</div>
+                        <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                        <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                    </div>
+
+                    <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Engr. Jessie Flores">
+                        <div class="status-icon mb-1"></div>
+                        <div class="approver-name fw-bold">Engr. Jessie Flores</div>
+                        <div class="approver-title text-muted mb-2">Building Officer</div>
+                        <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                        <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                    </div>
+
+                    <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Eduardo Hona">
+                        <div class="status-icon mb-1"></div>
+                        <div class="approver-name fw-bold">Eduardo Hona</div>
+                        <div class="approver-title text-muted mb-2">DSU Head Guard</div>
+                        <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                        <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="~/js/AdminList.js" asp-append-version="true"></script>
+    }

@@ -1,0 +1,145 @@
+﻿@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "User Dashboard";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+
+<div class="container gate-pass-container">
+    <header class="form-header">
+        <h1>GATE PASS APPLICATION</h1>
+        <p>Please fill out all required fields</p>
+    </header>
+
+    <form asp-controller="GatePass" asp-action="Create" method="post" enctype="multipart/form-data" class="gate-pass-form">
+        @Html.AntiForgeryToken()
+
+        <!-- Personal Information Section -->
+        <section class="form-section">
+            <h2>Personal Information</h2>
+            <div class="form-group">
+                <label for="FullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="FullName" name="FullName" class="form-control" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="Address">Address <span class="required">*</span></label>
+                <textarea id="Address" name="Address" class="form-control" rows="3" placeholder="Enter your complete address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Staff Type <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="StaffType" value="NonTeaching" required />
+                        <span class="radio-custom"></span>
+                        Non-Teaching Staff
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="StaffType" value="Faculty" required />
+                        <span class="radio-custom"></span>
+                        Faculty
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="Department">Department <span class="required">*</span></label>
+                <input type="text" id="Department" name="Department" class="form-control" placeholder="Enter department" required />
+            </div>
+
+            <div class="form-group">
+                <label for="CourseYear">Course & Year (Optional)</label>
+                <input type="text" id="CourseYear" name="CourseYear" class="form-control" placeholder="e.g., BSCS 3rd Year" />
+            </div>
+        </section>
+
+        <!-- Vehicle Information Section -->
+        <section class="form-section">
+            <h2>Vehicle Information</h2>
+            <div class="form-group">
+                <label for="VehiclePlateNo">Vehicle Plate Number <span class="required">*</span></label>
+                <input type="text" id="VehiclePlateNo" name="VehiclePlateNo" class="form-control" placeholder="e.g., ABC-1234" required />
+            </div>
+
+            <div class="form-group">
+                <label for="RegistrationExpiryDate">Registration Expiry Date <span class="required">*</span></label>
+                <input type="date" id="RegistrationExpiryDate" name="RegistrationExpiryDate" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+                <label for="VehicleType">Vehicle Type <span class="required">*</span></label>
+                <select id="VehicleType" name="VehicleType" class="form-control" required>
+                    <option value="">Select vehicle type</option>
+                    <option value="Car">Car</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Van">Van</option>
+                    <option value="Truck">Truck</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Maker">Make/Brand <span class="required">*</span></label>
+                <input type="text" id="Maker" name="Maker" class="form-control" placeholder="e.g., Toyota, Honda" required />
+            </div>
+
+            <div class="form-group">
+                <label for="Color">Vehicle Color <span class="required">*</span></label>
+                <input type="text" id="Color" name="Color" class="form-control" placeholder="e.g., White, Black" required />
+            </div>
+        </section>
+
+        <!-- Required Documents Section -->
+        <section class="form-section">
+            <h2>Required Documents</h2>
+            <div class="form-group">
+                <label for="StudyLoadFile">Study Load Document</label>
+                <input type="file" id="StudyLoadFile" name="StudyLoadFile" accept=".pdf,.jpg,.jpeg,.png" class="file-input" />
+                <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 5MB)</div>
+            </div>
+
+            <div class="form-group">
+                <label for="RegistrationFile">Vehicle Registration <span class="required">*</span></label>
+                <input type="file" id="RegistrationFile" name="RegistrationFile" accept=".pdf,.jpg,.jpeg,.png" class="file-input" required />
+                <div class="file-info">Accepted formats: PDF, JPG, PNG (Max 5MB)</div>
+            </div>
+
+            <div class="text-end mb-3">
+                <a asp-controller="GatePass" asp-action="List" class="btn btn-secondary">View Reservation List</a>
+            </div>
+        </section>
+
+        <!-- Approvers Section -->
+        <section class="form-section">
+            <h2>Approvers</h2>
+            <div class="approver-grid">
+                <div class="approver-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon" />
+                    <div class="approver-name">Atty.Al-Shwaid Ishmael</div>
+                    <div class="approver-title">Department Head / Dean</div>
+                    <div class="status-approved">APPROVED</div>
+                </div>
+                <div class="approver-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon" />
+                    <div class="approver-name">Engr. Jessie Flores</div>
+                    <div class="approver-title">Transportation Office / Dean</div>
+                    <div class="status-approved">APPROVED</div>
+                </div>
+                <div class="approver-card center-card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon" />
+                    <div class="approver-name">Ofelia G. Maña</div>
+                    <div class="approver-title">Administrator</div>
+                    <div class="status-approved">APPROVED</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,54 @@
+﻿@model List<WebApplication1.Models.Reservation>
+
+@{
+    ViewData["Title"] = "My Reservations";
+}
+
+<h2>My Reservations</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>You have not submitted any reservations yet.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Organization</th>
+                <th>Activity Title</th>
+                <th>Speaker</th>
+                <th>Venue</th>
+                <th>Participants</th>
+                <th>Nature of Activity</th>
+                <th>Date Needed</th>
+                <th>Time</th>
+                <th>Purpose</th>
+                <th>Equipment Needed</th>
+                <th>Source of Funds</th>
+                <th>Status</th>
+                <th>Approved By</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.OrganizationName</td>
+                    <td>@r.ActivityTitle</td>
+                    <td>@r.Speaker</td>
+                    <td>@r.Venue</td>
+                    <td>@r.Participants</td>
+                    <td>@r.NatureOfActivity</td>
+                    <td>@r.DateNeeded.ToShortDateString()</td>
+                    <td>@r.TimeFrom.ToString(@"hh\:mm") - @r.TimeTo.ToString(@"hh\:mm")</td>
+                    <td>@r.Purpose</td>
+                    <td>@r.EquipmentNeeded</td>
+                    <td>@r.SourceOfFunds</td>
+                    <td>@r.Status</td>
+                    <td>@r.ApprovedBy</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

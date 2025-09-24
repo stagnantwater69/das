@@ -1,0 +1,92 @@
+﻿@model IEnumerable<WebApplication1.Models.LockerRequest>
+
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "Locker Requests";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+<h2 class="mb-4">Locker Requests</h2>
+
+<div class="d-flex justify-content-between mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ New Locker Request</a>
+</div>
+
+<table class="table table-bordered table-hover align-middle shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Locker Number</th>
+            <th>Semester</th>
+            <th>Contact</th>
+            <th>Study Load</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.LockerNumber</td>
+                <td>@r.Semester</td>
+                <td>@r.ContactNumber</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(r.StudyLoadPath))
+                    {
+                        <a href="@r.StudyLoadPath" target="_blank" class="btn btn-sm btn-outline-info">View</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No file</span>
+                    }
+                </td>
+                <td>
+                    @if (r.Status == "Pending")
+                    {
+                        <span class="badge bg-warning text-dark">@r.Status</span>
+                    }
+                    else if (r.Status == "Approved")
+                    {
+                        <span class="badge bg-success">@r.Status</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">@r.Status</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-primary me-1">View</a>
+
+                    @if (r.Status == "Pending" || r.Status == "Rejected")
+                    {
+                        <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+
+                        <form asp-action="Cancel" asp-route-id="@r.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Are you sure you want to cancel this request?');">
+                                Cancel
+                            </button>
+                        </form>
+                    }
+                    else if (r.Status == "Approved")
+                    {
+                        <button class="btn btn-sm btn-warning me-1" disabled>Edit</button>
+
+                        <form asp-action="Cancel" asp-route-id="@r.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Are you sure you want to cancel this approved request?');">
+                                Cancel
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn btn-sm btn-warning me-1" disabled>Edit</button>
+                        <button class="btn btn-sm btn-danger" disabled>Cancel</button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

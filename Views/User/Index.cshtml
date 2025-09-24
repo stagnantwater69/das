@@ -1,0 +1,426 @@
+﻿@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "Student Dashboard - University of Cebu";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+<!-- Add UC-specific CSS -->
+
+<link rel="stylesheet" href="~/css/AdminIndex.css" />
+
+<div class="uc-dashboard-container">
+    <!-- Header Section -->
+    <div class="uc-header">
+        <div class="uc-logo-section">
+            <div class="uc-logo">
+                <img src="~/images/University-of-Cebu-Logo.jpg" alt="UC Logo" class="logo-img" />
+                <div class="uc-text">
+                    <h1>University of Cebu</h1>
+                    <p>Student Portal</p>
+                </div>
+            </div>
+        </div>
+
+        @if (username != null && role == "User")
+        {
+            <div class="uc-welcome-card">
+                <div class="welcome-content">
+                    <h2>Welcome, @username</h2>
+                    <p>Access campus services and manage your activities</p>
+                    <div class="student-badge">Student Access</div>
+                </div>
+                <div class="uc-emblem"></div>
+            </div>
+        }
+    </div>
+
+    <!-- Quick Stats Overview -->
+    <div class="uc-stats-container">
+        <div class="stat-card active-reservations">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-label">Active Reservations</div>
+                <div class="stat-sublabel">Current Bookings</div>
+            </div>
+        </div>
+
+        <div class="stat-card gate-passes">
+            <div class="stat-icon">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="1">0</div>
+                <div class="stat-label">Gate Passes</div>
+                <div class="stat-sublabel">Valid Today</div>
+            </div>
+        </div>
+
+        <div class="stat-card my-locker">
+            <div class="stat-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="1">0</div>
+                <div class="stat-label">My Locker</div>
+                <div class="stat-sublabel">Assigned</div>
+            </div>
+        </div>
+
+        <div class="stat-card student-profile">
+            <div class="stat-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Profile Complete</div>
+                <div class="stat-sublabel">All Information</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Service Cards -->
+    <div class="uc-main-grid">
+        <!-- Reservations Card -->
+        <div class="uc-service-card reservations-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Activity Reservations</h3>
+                    <p>Book facilities for events, meetings, and activities</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">3</span>
+                        <span class="mini-label">Active</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">12</span>
+                        <span class="mini-label">Total Made</span>
+                    </div>
+                </div>
+
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Real-time Availability</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Instant Notifications</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn new-booking">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                    <button class="quick-btn view-calendar">
+                        <i class="fas fa-calendar"></i> View Calendar
+                    </button>
+                </div>
+
+                <a asp-controller="Reservation" asp-action="Create" class="uc-primary-btn">
+                    <i class="fas fa-calendar-plus"></i>
+                    Manage Reservations
+                </a>
+            </div>
+        </div>
+
+        <!-- Gate Pass Card -->
+        <div class="uc-service-card gatepass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-id-badge"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Gate Pass Request</h3>
+                    <p>Request visitor passes for guests and family</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">1</span>
+                        <span class="mini-label">Valid Today</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">5</span>
+                        <span class="mini-label">This Month</span>
+                    </div>
+                </div>
+
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QR Code Generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Verification</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn request-pass">
+                        <i class="fas fa-plus-circle"></i> Quick Request
+                    </button>
+                    <button class="quick-btn view-passes">
+                        <i class="fas fa-list"></i> My Passes
+                    </button>
+                </div>
+
+                <a asp-controller="GatePass" asp-action="Create" class="uc-primary-btn">
+                    <i class="fas fa-id-card"></i>
+                    Manage Gate Passes
+                </a>
+            </div>
+        </div>
+
+        <!-- Locker Card -->
+        <div class="uc-service-card locker-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Locker Management</h3>
+                    <p>Request and manage your personal storage locker</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">A-101</span>
+                        <span class="mini-label">My Locker</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">Dec 2025</span>
+                        <span class="mini-label">Expires</span>
+                    </div>
+                </div>
+
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure Storage</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Location Tracking</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn locate-locker">
+                        <i class="fas fa-search-location"></i> Locate
+                    </button>
+                    <button class="quick-btn extend-rental">
+                        <i class="fas fa-calendar-plus"></i> Extend
+                    </button>
+                </div>
+
+                <a asp-controller="LockerRequest" asp-action="Create" class="uc-primary-btn">
+                    <i class="fas fa-key"></i>
+                    Manage Locker
+                </a>
+            </div>
+        </div>
+
+        <!-- Student Profile Card -->
+        <div class="uc-service-card student-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Student Profile</h3>
+                    <p>Manage your student information and preferences</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">100%</span>
+                        <span class="mini-label">Complete</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">Updated</span>
+                        <span class="mini-label">This Month</span>
+                    </div>
+                </div>
+
+                <div class="service-features">
+                    <div class="feature-item">
+                        <i class="fas fa-edit"></i>
+                        <span>Easy Updates</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn edit-profile">
+                        <i class="fas fa-edit"></i> Quick Edit
+                    </button>
+                    <button class="quick-btn view-history">
+                        <i class="fas fa-history"></i> Activity Log
+                    </button>
+                </div>
+
+                <a asp-controller="Student" asp-action="Create" class="uc-primary-btn">
+                    <i class="fas fa-user-edit"></i>
+                    Manage Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="uc-recent-activity">
+        <div class="activity-header">
+            <h3><i class="fas fa-history"></i> Recent Activity</h3>
+            <p class="activity-subtitle">Your latest campus service interactions</p>
+        </div>
+
+        <div class="activity-timeline">
+            <div class="activity-item">
+                <div class="activity-icon reservations">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Classroom A-301 Reserved</div>
+                    <div class="activity-meta">
+                        <span class="activity-time">2 hours ago</span>
+                        <span class="activity-status">Approved</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon gatepass">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Gate Pass Issued for John Doe</div>
+                    <div class="activity-meta">
+                        <span class="activity-time">1 day ago</span>
+                        <span class="activity-status">Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon locker">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Locker A-101 Assignment Extended</div>
+                    <div class="activity-meta">
+                        <span class="activity-time">3 days ago</span>
+                        <span class="activity-status">Confirmed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="uc-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 University of Cebu - Student Portal</p>
+            <p>Empowering students through technology and innovation</p>
+            <div class="uc-motto">"Excellence in Education, Innovation in Service"</div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Font Awesome for icons -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate statistics numbers
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            if (!isNaN(target)) {
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current);
+                }, 30);
+            }
+        });
+
+        // Add click animations for cards
+        const serviceCards = document.querySelectorAll('.uc-service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a') && !e.target.closest('button')) {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+
+        // Quick action button functionality
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+
+                // Handle specific quick actions
+                if (this.classList.contains('new-booking')) {
+                    // Could redirect to reservation page or open modal
+                    console.log('Quick booking initiated');
+                } else if (this.classList.contains('request-pass')) {
+                    // Could redirect to gate pass page or open modal
+                    console.log('Quick gate pass request initiated');
+                }
+            });
+        });
+
+        // Add fade-in animation to cards
+        const cards = document.querySelectorAll('.uc-service-card, .stat-card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    });
+</script>

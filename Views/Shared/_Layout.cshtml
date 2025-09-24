@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - University of Cebu Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <nav class="uc-navbar">
+            <div class="nav-container">
+                <!-- Logo Section -->
+                <div class="nav-brand">
+                    <a asp-controller="Home" asp-action="Index" class="brand-link">
+                        <img src="~/images/University-of-Cebu-Logo.jpg" alt="UC Logo" class="nav-logo" />
+                        <div class="brand-text">
+                            <span class="brand-name">University of Cebu</span>
+                            <span class="brand-subtitle">Campus Portal</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" type="button" id="mobileToggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="nav-menu" id="navMenu">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#services">
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>Services</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#about">
+                                <i class="fas fa-info-circle"></i>
+                                <span>About</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link scroll-link" href="#contact">
+                                <i class="fas fa-envelope"></i>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- User Actions -->
+                    <div class="nav-actions">
+                        @{
+                            var username = Context.Session.GetString("Username");
+                            var role = Context.Session.GetString("Role");
+                        }
+
+                        @if (username != null)
+                        {
+                            <!-- User is logged in -->
+                            <div class="user-dropdown">
+                                <button class="user-btn" id="userDropdownBtn">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span class="user-name">@username</span>
+                                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                </button>
+                                <div class="dropdown-menu" id="userDropdownMenu">
+                                    <div class="dropdown-header">
+                                        <div class="user-info">
+                                            <strong>@username</strong>
+                                            <small>@role</small>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    @if (role == "Admin")
+                                    {
+                                        <a class="dropdown-item" asp-controller="Admin" asp-action="Index">
+                                            <i class="fas fa-tachometer-alt"></i>
+                                            Admin Dashboard
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a class="dropdown-item" asp-controller="Home" asp-action="Index">
+                                            <i class="fas fa-tachometer-alt"></i>
+                                            Dashboard
+                                        </a>
+                                    }
+                                    <a class="dropdown-item" asp-controller="Student" asp-action="Create">
+                                        <i class="fas fa-user-edit"></i>
+                                        Profile
+                                    </a>
+                                    <a class="dropdown-item scroll-link" href="#contact">
+                                        <i class="fas fa-cog"></i>
+                                        Settings
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item logout-link" asp-controller="Account" asp-action="Logout">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                        Logout
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- User is not logged in -->
+                            <div class="auth-buttons">
+                                <a class="login-btn" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>Login</span>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="uc-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="~/images/University-of-Cebu-Logo.jpg" alt="UC Logo" class="footer-logo-img" />
+                        <div class="footer-brand">
+                            <h4>University of Cebu</h4>
+                            <p>Excellence in Education</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Empowering students through quality education, innovation, and service excellence.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a class="scroll-link" href="#services">Services</a></li>
+                        <li><a class="scroll-link" href="#about">About UC</a></li>
+                        <li><a class="scroll-link" href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Services</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Reservation" asp-action="Create">Reservations</a></li>
+                        <li><a asp-controller="GatePass" asp-action="Create">Gate Pass</a></li>
+                        <li><a asp-controller="LockerRequest" asp-action="Create">Locker Request</a></li>
+                        <li><a asp-controller="Student" asp-action="Create">Student Portal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h5>Contact Info</h5>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Cebu City, Philippines</p>
+                        <p><i class="fas fa-phone"></i> (032) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@uc.edu.ph</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 University of Cebu. All rights reserved.</p>
+                    <p class="uc-motto">"Excellence in Education, Innovation in Service"</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+            this.classList.toggle('active');
+        });
+
+        // User dropdown toggle
+        const userDropdownBtn = document.getElementById('userDropdownBtn');
+        const userDropdownMenu = document.getElementById('userDropdownMenu');
+
+        if (userDropdownBtn && userDropdownMenu) {
+            userDropdownBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                userDropdownMenu.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!userDropdownBtn.contains(e.target)) {
+                    userDropdownMenu.classList.remove('show');
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links and close mobile menu
+        document.querySelectorAll('.scroll-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    // Calculate offset for fixed navbar
+                    const navbarHeight = document.querySelector('.uc-navbar').offsetHeight;
+                    const targetPosition = targetSection.offsetTop - navbarHeight - 20; // 20px extra padding
+
+                    // Smooth scroll to target
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    // If section doesn't exist on current page, redirect to home with hash
+                    const currentPath = window.location.pathname;
+                    if (currentPath !== '/' && currentPath !== '/Home' && currentPath !== '/Home/Index') {
+                        window.location.href = '/' + targetId;
+                    }
+                }
+
+                // Close mobile menu if open
+                const navMenu = document.getElementById('navMenu');
+                const mobileToggle = document.getElementById('mobileToggle');
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileToggle.classList.remove('active');
+                }
+
+                // Close user dropdown if open
+                if (userDropdownMenu && userDropdownMenu.classList.contains('show')) {
+                    userDropdownMenu.classList.remove('show');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking on regular nav links
+        document.querySelectorAll('.nav-link:not(.scroll-link)').forEach(link => {
+            link.addEventListener('click', () => {
+                const navMenu = document.getElementById('navMenu');
+                const mobileToggle = document.getElementById('mobileToggle');
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileToggle.classList.remove('active');
+                }
+            });
+        });
+
+        // Handle initial page load with hash
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.location.hash) {
+                setTimeout(() => {
+                    const targetSection = document.querySelector(window.location.hash);
+                    if (targetSection) {
+                        const navbarHeight = document.querySelector('.uc-navbar').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - navbarHeight - 20;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100); // Small delay to ensure page is fully loaded
+            }
+        });
+
+        // Highlight active nav link based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navbarHeight = document.querySelector('.uc-navbar').offsetHeight;
+            const scrollPosition = window.scrollY + navbarHeight + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                const correspondingNavLink = document.querySelector(`.scroll-link[href="#${sectionId}"]`);
+
+                if (correspondingNavLink) {
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                        // Remove active class from all scroll links
+                        document.querySelectorAll('.scroll-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        // Add active class to current section's nav link
+                        correspondingNavLink.classList.add('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

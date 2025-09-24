@@ -1,0 +1,482 @@
+﻿/* University of Cebu Locker Request Form Styles */
+/* UC Brand Colors: Primary Blue (#003f7f), Gold (#f4d03f), White (#ffffff) */
+
+:root {
+    --uc-primary-blue: #003f7f;
+    --uc-secondary-blue: #1e5a96;
+    --uc-student-blue: #2980b9;
+    --uc-light-blue: #5dade2;
+    --uc-gold: #f4d03f;
+    --uc-light-gold: #f8e6a0;
+    --uc-dark-gold: #d4ac0d;
+    --uc-white: #ffffff;
+    --uc-light-gray: #f8f9fa;
+    --uc-medium-gray: #6c757d;
+    --uc-dark-gray: #343a40;
+    --uc-success: #28a745;
+    --uc-danger: #dc3545;
+    --uc-warning: #ffc107;
+    --uc-info: #17a2b8;
+    --uc-student-accent: #3498db;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--uc-primary-blue) 0%, var(--uc-student-blue) 40%, var(--uc-secondary-blue) 100%);
+    min-height: 100vh;
+    color: var(--uc-dark-gray);
+    line-height: 1.6;
+}
+
+/* Container Styling */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+    /* Page Title */
+    .container h2 {
+        color: var(--uc-white);
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        position: relative;
+    }
+
+        .container h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--uc-gold) 0%, var(--uc-light-gold) 50%, var(--uc-gold) 100%);
+            border-radius: 2px;
+        }
+
+    /* Form Container */
+    .container form {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 20px !important;
+        padding: 2.5rem !important;
+        box-shadow: 0 15px 35px rgba(0, 63, 127, 0.1) !important;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .container form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--uc-student-accent) 0%, var(--uc-light-blue) 50%, var(--uc-student-accent) 100%);
+        }
+
+/* Form Labels */
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--uc-dark-gray);
+    font-size: 0.95rem;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--uc-white);
+    color: var(--uc-dark-gray);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: var(--uc-student-accent);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        background: var(--uc-white);
+    }
+
+    .form-control:hover:not(:focus),
+    .form-select:hover:not(:focus) {
+        border-color: var(--uc-student-blue);
+    }
+
+    .form-control::placeholder {
+        color: var(--uc-medium-gray);
+        opacity: 0.7;
+    }
+
+/* Select Styling */
+.form-select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+    .form-select:focus {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%233498db' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    }
+
+/* File Input Styling */
+input[type="file"].form-control {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+    input[type="file"].form-control:hover {
+        background: var(--uc-light-gray);
+    }
+
+/* Checkbox Styling */
+.form-check {
+    background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(52, 152, 219, 0.05));
+    border: 1px solid rgba(52, 152, 219, 0.2);
+    border-left: 4px solid var(--uc-student-accent);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1.5rem 0 !important;
+}
+
+.form-check-input {
+    width: 1.2em;
+    height: 1.2em;
+    margin-top: 0.25em;
+    vertical-align: top;
+    background-color: var(--uc-white);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 2px solid var(--uc-student-accent);
+    border-radius: 0.25em;
+    transition: all 0.3s ease;
+}
+
+    .form-check-input:checked {
+        background-color: var(--uc-student-accent);
+        border-color: var(--uc-student-accent);
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+    }
+
+    .form-check-input:focus {
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+
+.form-check-label {
+    color: var(--uc-dark-gray);
+    font-weight: 500;
+    margin-left: 0.5rem;
+    cursor: pointer;
+}
+
+/* Button Styling */
+.btn-primary {
+    background: linear-gradient(45deg, var(--uc-student-blue), var(--uc-student-accent)) !important;
+    border: none !important;
+    color: var(--uc-white) !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 25px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3) !important;
+    text-decoration: none;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, var(--uc-student-accent), var(--uc-light-blue)) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+        color: var(--uc-white) !important;
+    }
+
+    .btn-primary:active,
+    .btn-primary:focus {
+        transform: translateY(0) !important;
+        box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3) !important;
+        outline: 2px solid var(--uc-student-accent);
+        outline-offset: 2px;
+    }
+
+.btn-secondary {
+    background: rgba(108, 117, 125, 0.9) !important;
+    border: none !important;
+    color: var(--uc-white) !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 25px !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: all 0.3s ease !important;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2) !important;
+}
+
+    .btn-secondary:hover {
+        background: var(--uc-medium-gray) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3) !important;
+        color: var(--uc-white) !important;
+    }
+
+    .btn-secondary:active,
+    .btn-secondary:focus {
+        transform: translateY(0) !important;
+        outline: 2px solid var(--uc-medium-gray);
+        outline-offset: 2px;
+    }
+
+/* Button Container */
+.d-flex.justify-content-between {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--uc-light-gray);
+    gap: 1rem;
+}
+
+/* Form Sections */
+.mb-3 {
+    margin-bottom: 1.5rem !important;
+}
+
+/* Validation States */
+.form-control:invalid,
+.form-select:invalid {
+    border-color: var(--uc-danger);
+}
+
+.form-control:valid,
+.form-select:valid {
+    border-color: var(--uc-success);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--uc-danger);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--uc-success);
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+/* Required Field Indicator */
+.form-label::after {
+    content: ' *';
+    color: var(--uc-danger);
+    font-weight: 700;
+}
+
+/* File Input Enhancement */
+.form-control[type="file"]::file-selector-button {
+    background: linear-gradient(45deg, var(--uc-student-blue), var(--uc-student-accent));
+    color: var(--uc-white);
+    border: none;
+    border-radius: 15px;
+    padding: 0.5rem 1rem;
+    margin-right: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-control[type="file"]:hover::file-selector-button {
+    background: linear-gradient(45deg, var(--uc-student-accent), var(--uc-light-blue));
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+        .container h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .container form {
+            padding: 1.5rem !important;
+        }
+
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100% !important;
+        padding: 1rem !important;
+        font-size: 1rem !important;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+}
+
+@media (max-width: 480px) {
+    .container h2 {
+        font-size: 1.6rem;
+    }
+
+    .container form {
+        padding: 1rem !important;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .form-check {
+        padding: 0.75rem;
+    }
+}
+
+/* Loading States */
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .container form {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        display: none !important;
+    }
+
+    .container h2 {
+        color: black !important;
+        text-shadow: none !important;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Focus and Accessibility */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.btn-primary:focus,
+.btn-secondary:focus {
+    outline: 2px solid var(--uc-student-accent);
+    outline-offset: 2px;
+}
+
+/* High Contrast Support */
+@media (prefers-contrast: high) {
+    .form-control,
+    .form-select {
+        border-width: 3px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        border: 2px solid var(--uc-primary-blue) !important;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .container form {
+        background: rgba(0, 0, 0, 0.4) !important;
+        color: var(--uc-white);
+    }
+
+    .form-label {
+        color: var(--uc-white);
+    }
+
+    .form-control,
+    .form-select {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--uc-white);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+        }
+}

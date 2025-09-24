@@ -1,0 +1,54 @@
+﻿@model WebApplication1.Models.LockerRequest
+
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "User Dashboard";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+<h2 class="mb-4">Edit Locker Request</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card shadow-sm p-4">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="LockerNumber" class="form-label"></label>
+        <input asp-for="LockerNumber" class="form-control" />
+        <span asp-validation-for="LockerNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Semester" class="form-label"></label>
+        <input asp-for="Semester" class="form-control" />
+        <span asp-validation-for="Semester" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ContactNumber" class="form-label"></label>
+        <input asp-for="ContactNumber" class="form-control" />
+        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Upload Study Load (Optional)</label>
+        <input type="file" name="StudyLoadFile" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.StudyLoadPath))
+        {
+            <p class="mt-2">
+                Current File: <a href="@Model.StudyLoadPath" target="_blank">View</a>
+            </p>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a asp-action="Create" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,849 @@
+﻿/* University of Cebu Student Dashboard Styles */
+/* UC Brand Colors: Primary Blue (#003f7f), Gold (#f4d03f), White (#ffffff) */
+
+:root {
+    --uc-primary-blue: #003f7f;
+    --uc-secondary-blue: #1e5a96;
+    --uc-student-blue: #2980b9;
+    --uc-light-blue: #5dade2;
+    --uc-gold: #f4d03f;
+    --uc-light-gold: #f8e6a0;
+    --uc-dark-gold: #d4ac0d;
+    --uc-white: #ffffff;
+    --uc-light-gray: #f8f9fa;
+    --uc-medium-gray: #6c757d;
+    --uc-dark-gray: #343a40;
+    --uc-success: #28a745;
+    --uc-danger: #dc3545;
+    --uc-warning: #ffc107;
+    --uc-info: #17a2b8;
+    --uc-student-accent: #3498db;
+}
+
+.scrollable-cell {
+    max-width: 150px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+    .scrollable-cell::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .scrollable-cell::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollable-cell::-webkit-scrollbar-thumb {
+        background-color: transparent;
+        border-radius: 2px;
+    }
+
+    .scrollable-cell:hover::-webkit-scrollbar-thumb {
+        background-color: #888;
+    }
+
+    .scrollable-cell:hover {
+        scrollbar-color: #888 transparent;
+    }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--uc-primary-blue) 0%, var(--uc-student-blue) 40%, var(--uc-secondary-blue) 100%);
+    min-height: 100vh;
+    color: var(--uc-dark-gray);
+}
+
+.uc-dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header Section - Student Themed */
+.uc-header {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .uc-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--uc-gold) 0%, var(--uc-light-gold) 50%, var(--uc-gold) 100%);
+    }
+
+.uc-logo-section {
+    margin-bottom: 1.5rem;
+}
+
+.uc-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--uc-gold);
+    background: var(--uc-white);
+    padding: 5px;
+}
+
+.uc-text h1 {
+    color: var(--uc-white);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.uc-text p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+.uc-welcome-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.welcome-content h2 {
+    color: var(--uc-white);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.student-badge {
+    background: linear-gradient(45deg, var(--uc-student-accent), var(--uc-light-blue));
+    color: var(--uc-white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.uc-emblem {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, var(--uc-student-accent), var(--uc-light-blue));
+    border-radius: 50%;
+    opacity: 0.3;
+    position: relative;
+}
+
+    .uc-emblem::before {
+        content: '🎓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+    }
+
+/* Statistics Container - Student Focus */
+.uc-stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--uc-student-accent);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(52, 152, 219, 0.2);
+    }
+
+    .stat-card.active-reservations {
+        border-left: 4px solid var(--uc-info);
+    }
+
+    .stat-card.gate-passes {
+        border-left: 4px solid var(--uc-success);
+    }
+
+    .stat-card.my-locker {
+        border-left: 4px solid var(--uc-warning);
+    }
+
+    .stat-card.student-profile {
+        border-left: 4px solid var(--uc-student-accent);
+    }
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--uc-white);
+    background: linear-gradient(45deg, var(--uc-student-blue), var(--uc-student-accent));
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--uc-primary-blue);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--uc-dark-gray);
+    margin-bottom: 0.25rem;
+}
+
+.stat-sublabel {
+    font-size: 0.85rem;
+    color: var(--uc-medium-gray);
+}
+
+/* Main Grid */
+.uc-main-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.uc-service-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    .uc-service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--uc-student-accent);
+    }
+
+    .uc-service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(52, 152, 219, 0.15);
+    }
+
+.reservations-card {
+    border-left: 4px solid var(--uc-info);
+}
+
+.gatepass-card {
+    border-left: 4px solid var(--uc-success);
+}
+
+.locker-card {
+    border-left: 4px solid var(--uc-warning);
+}
+
+.student-card {
+    border-left: 4px solid var(--uc-student-accent);
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--uc-light-gray);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--uc-white);
+    background: linear-gradient(45deg, var(--uc-student-blue), var(--uc-student-accent));
+    flex-shrink: 0;
+}
+
+.card-title-section h3 {
+    color: var(--uc-primary-blue);
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-title-section p {
+    color: var(--uc-medium-gray);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.service-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mini-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--uc-primary-blue);
+}
+
+.mini-label {
+    font-size: 0.8rem;
+    color: var(--uc-medium-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Service Features - New for Student Dashboard */
+.service-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: rgba(52, 152, 219, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 3px solid var(--uc-student-accent);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--uc-dark-gray);
+    font-size: 0.9rem;
+}
+
+    .feature-item i {
+        color: var(--uc-student-accent);
+        width: 16px;
+        text-align: center;
+    }
+
+.quick-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.quick-btn {
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--uc-student-accent);
+    border: 2px solid var(--uc-student-accent);
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .quick-btn:hover {
+        background: var(--uc-student-accent);
+        color: var(--uc-white);
+        transform: translateY(-2px);
+    }
+
+    .quick-btn.new-booking:hover,
+    .quick-btn.view-calendar:hover {
+        background: var(--uc-info);
+        border-color: var(--uc-info);
+    }
+
+    .quick-btn.request-pass:hover,
+    .quick-btn.view-passes:hover {
+        background: var(--uc-success);
+        border-color: var(--uc-success);
+    }
+
+    .quick-btn.locate-locker:hover,
+    .quick-btn.extend-rental:hover {
+        background: var(--uc-warning);
+        border-color: var(--uc-warning);
+        color: var(--uc-dark-gray);
+    }
+
+    .quick-btn.edit-profile:hover,
+    .quick-btn.view-history:hover {
+        background: var(--uc-student-accent);
+        border-color: var(--uc-student-accent);
+    }
+
+.uc-primary-btn {
+    background: linear-gradient(45deg, var(--uc-student-blue), var(--uc-student-accent));
+    color: var(--uc-white);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+}
+
+    .uc-primary-btn:hover {
+        background: linear-gradient(45deg, var(--uc-student-accent), var(--uc-light-blue));
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        color: var(--uc-white);
+        text-decoration: none;
+    }
+
+/* Recent Activity */
+.uc-recent-activity {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.activity-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--uc-student-accent);
+}
+
+    .activity-header h3 {
+        color: var(--uc-primary-blue);
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.activity-subtitle {
+    color: var(--uc-medium-gray);
+    font-size: 0.9rem;
+}
+
+.activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+    .activity-item:hover {
+        background: rgba(52, 152, 219, 0.05);
+    }
+
+.activity-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--uc-white);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+    .activity-icon.reservations {
+        background: linear-gradient(45deg, var(--uc-info), #66c2ff);
+    }
+
+    .activity-icon.gatepass {
+        background: linear-gradient(45deg, var(--uc-success), #66d9a0);
+    }
+
+    .activity-icon.locker {
+        background: linear-gradient(45deg, var(--uc-warning), #ffd866);
+    }
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-title {
+    color: var(--uc-dark-gray);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.activity-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--uc-medium-gray);
+}
+
+.activity-time {
+    color: var(--uc-student-accent);
+}
+
+.activity-status {
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(52, 152, 219, 0.1);
+    color: var(--uc-student-accent);
+}
+
+/* Footer */
+.uc-footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.footer-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.uc-motto {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--uc-gold);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Ripple Effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--uc-student-accent);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--uc-light-blue);
+    }
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .uc-main-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .uc-dashboard-container {
+        padding: 1rem;
+    }
+
+    .uc-header {
+        padding: 1.5rem;
+    }
+
+    .uc-logo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .uc-text h1 {
+        font-size: 1.5rem;
+    }
+
+    .uc-welcome-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .uc-stats-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .uc-main-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .uc-service-card {
+        padding: 1.5rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .service-stats {
+        justify-content: center;
+    }
+
+    .quick-actions {
+        justify-content: center;
+    }
+
+    .activity-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .activity-meta {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .uc-text h1 {
+        font-size: 1.3rem;
+    }
+
+    .uc-text p {
+        font-size: 1rem;
+    }
+
+    .welcome-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .service-stats {
+        gap: 1rem;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+
+    .quick-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .uc-service-card,
+    .stat-card,
+    .uc-recent-activity {
+        background: rgba(0, 0, 0, 0.4);
+        color: var(--uc-white);
+    }
+
+    .card-title-section h3,
+    .activity-header h3 {
+        color: var(--uc-light-blue);
+    }
+
+    .stat-label,
+    .activity-title {
+        color: var(--uc-white);
+    }
+
+    .stat-sublabel,
+    .card-title-section p,
+    .activity-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .uc-header,
+    .uc-service-card,
+    .stat-card,
+    .uc-recent-activity {
+        background: white;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+
+    .uc-primary-btn,
+    .quick-btn {
+        display: none;
+    }
+
+    .activity-icon {
+        background: #ddd !important;
+        color: black !important;
+    }
+}

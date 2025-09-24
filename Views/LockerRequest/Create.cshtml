@@ -1,0 +1,62 @@
+﻿@model WebApplication1.Models.LockerRequest
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "User Dashboard";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+<link rel="stylesheet" href="~/css/LockerRequest.css" asp-append-version="true" />
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Locker Request Form</h2>
+
+    <form asp-controller="LockerRequest" asp-action="Create" method="post" enctype="multipart/form-data" class="p-4 border rounded shadow-sm bg-light">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label for="Name" class="form-label">Name</label>
+            <input type="text" id="Name" name="Name" value="@Model?.Name" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="IdNumber" class="form-label">ID Number</label>
+            <input type="text" id="IdNumber" name="IdNumber" value="@Model?.IdNumber" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="LockerNumber" class="form-label">Locker Number</label>
+            <input type="text" id="LockerNumber" name="LockerNumber" value="@Model?.LockerNumber" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="Semester" class="form-label">Semester</label>
+            <select id="Semester" name="Semester" class="form-select" required>
+                <option value="1st">1st Semester</option>
+                <option value="2nd">2nd Semester</option>
+                <option value="Summer">Summer</option>
+
+
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="ContactNumber" class="form-label">Contact Number</label>
+            <input type="text" id="ContactNumber" name="ContactNumber" value="@Model?.ContactNumber" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="StudyLoad" class="form-label">Attached Study Load and Registration</label>
+            <input type="file" id="StudyLoad" name="StudyLoad" class="form-control" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" id="Terms" name="Terms" value="true" class="form-check-input" required />
+            <label for="Terms" class="form-check-label">I accept the Terms of Service</label>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a asp-controller="LockerRequest" asp-action="List" class="btn btn-secondary">View List</a>
+        </div>
+    </form>
+</div>

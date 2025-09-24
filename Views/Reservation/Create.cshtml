@@ -1,0 +1,236 @@
+﻿@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "User Dashboard";
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Area Reservation Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/reservation.css" asp-append-version="true" />
+
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="reservation-header text-center mb-4">
+            <h1>Activity Area Reservation</h1>
+            <p>Complete the form below to submit your reservation request</p>
+        </div>
+
+        <!-- Main Form -->
+        <div class="form-container">
+            <form id="reservationForm" method="post">
+                <!-- Basic Information Section -->
+                <div class="section-title">Basic Information</div>
+
+                <div class="row form-row">
+                    <div class="col-lg-8 mb-3">
+                        <label for="organizationName" class="form-label">Name of Organization *</label>
+                        <input type="text" class="form-control" id="organizationName" name="OrganizationName"
+                               placeholder="Enter your organization name" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="submissionDate" class="form-label">Submission Date</label>
+                        <input type="date" class="form-control readonly-field" id="submissionDate"
+                               value="2025-09-10" readonly>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-lg-8 mb-3">
+                        <label for="activityTitle" class="form-label">Activity Title *</label>
+                        <input type="text" class="form-control" id="activityTitle" name="ActivityTitle"
+                               placeholder="Enter the title of your activity" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="speaker" class="form-label">Speaker/Facilitator</label>
+                        <input type="text" class="form-control" id="speaker" name="Speaker"
+                               placeholder="Enter speaker name" required>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-lg-4 mb-3">
+                        <label for="venue" class="form-label">Preferred Venue *</label>
+                        <input type="text" class="form-control" id="venue" name="Venue"
+                               placeholder="Enter venue preference" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="participants" class="form-label">Target Participants *</label>
+                        <input type="text" class="form-control" id="participants" name="Participants"
+                               placeholder="e.g., Students, Faculty, Staff" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="natureOfActivity" class="form-label">Nature of Activity</label>
+                        <input type="text" class="form-control" id="natureOfActivity" name="NatureOfActivity"
+                               placeholder="e.g., Seminar, Workshop, Meeting" required>
+                    </div>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="section-title">Schedule Details</div>
+
+                <div class="row form-row">
+                    <div class="col-lg-4 mb-3">
+                        <label for="dateNeeded" class="form-label">Date Needed *</label>
+                        <input type="date" class="form-control" id="dateNeeded" name="DateNeeded" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="timeFrom" class="form-label">Start Time *</label>
+                        <input type="time" class="form-control" id="timeFrom" name="TimeFrom" required>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <label for="timeTo" class="form-label">End Time *</label>
+                        <input type="time" class="form-control" id="timeTo" name="TimeTo" required>
+                    </div>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="section-title">Additional Details</div>
+
+                <div class="row form-row">
+                    <div class="col-lg-6 mb-3">
+                        <label for="purpose" class="form-label">Purpose/Objectives *</label>
+                        <textarea class="form-control" id="purpose" name="Purpose"
+                                  placeholder="Describe the purpose and objectives of your activity" required></textarea>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <label for="equipmentNeeded" class="form-label">Equipment & Facilities Needed *</label>
+                        <textarea class="form-control" id="equipmentNeeded" name="EquipmentNeeded"
+                                  placeholder="List required equipment, AV systems, seating arrangements, etc." required></textarea>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-lg-6 mb-3">
+                        <label for="sourceOfFunds" class="form-label">Source of Funds *</label>
+                        <input type="text" class="form-control" id="sourceOfFunds" name="SourceOfFunds"
+                               placeholder="Enter funding source" required>
+                    </div>
+                </div>
+
+                <!-- Information Card -->
+                <div class="info-card">
+                    <h6>📋 Important Notes:</h6>
+                    <ul class="mb-0">
+                        <li>Submit your request at least 5 business days in advance</li>
+                        <li>All fields marked with (*) are required</li>
+                        <li>Approval is subject to availability and institutional policies</li>
+                        <li>You will receive confirmation via email once processed</li>
+                    </ul>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="submit-section text-center mt-4">
+                    <button type="button" id="submitBtn" class="btn-submit">
+                        Submit Reservation Request
+                    </button>
+                    <p class="mt-3 text-muted">
+                        Your request will be reviewed by the appropriate authorities.
+                    </p>
+                </div>
+            </form>
+            <div class="text-end mb-3">
+                <a asp-controller="Reservation" asp-action="List" class="btn btn-secondary">
+                    View Reservation List
+                </a>
+            </div>
+
+        </div>
+
+            <!-- Approvers Section -->
+            <div class="approvers-container mt-5">
+                <div class="approvers-title">Authorization Chain</div>
+                <div class="approver-grid">
+                    <div class="approver-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon">
+                        <div class="approver-name">Atty. Virgil B. Villanueva</div>
+                        <div class="approver-title">OSD Director</div>
+                        <div class="status-approved">APPROVED</div>
+                    </div>
+                    <div class="approver-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon">
+                        <div class="approver-name">Ms. Nitcy Milagros Apuhin</div>
+                        <div class="approver-title">Department Head / Dean</div>
+                        <div class="status-approved">APPROVED</div>
+                    </div>
+                    <div class="approver-card center-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon">
+                        <div class="approver-name">Otelia G. Moho</div>
+                        <div class="approver-title">Campus Director</div>
+                        <div class="status-approved">APPROVED</div>
+                    </div>
+                    <div class="approver-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon">
+                        <div class="approver-name">Engr. Jessie Flores</div>
+                        <div class="approver-title">Building Officer</div>
+                        <div class="status-approved">APPROVED</div>
+                    </div>
+                    <div class="approver-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" class="approver-icon">
+                        <div class="approver-name">Eduardo Hona</div>
+                        <div class="approver-title">DSU Head Guard</div>
+                        <div class="status-approved">APPROVED</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Para Pop uP -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="modal-header border-0 justify-content-center">
+                    <h5 class="modal-title" id="successModalLabel">✅ Reservation Submitted!</h5>
+                </div>
+                <div class="modal-body">
+                    Your request has been successfully submitted and is awaiting approval.
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("submitBtn").addEventListener("click", function () {
+            const form = document.getElementById("reservationForm");
+            const inputs = form.querySelectorAll("input[required], textarea[required]");
+            let allFilled = true;
+
+            // Check the fields
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add("is-invalid");
+                    allFilled = false;
+                } else {
+                    input.classList.remove("is-invalid");
+                }
+            });
+
+            if (allFilled) {
+
+                const successModal = new bootstrap.Modal(document.getElementById("successModal"));
+                successModal.show();
+
+
+                document.getElementById("successModal").addEventListener("hidden.bs.modal", function () {
+                    form.submit();
+                });
+            } else {
+
+                const firstInvalid = form.querySelector(".is-invalid");
+                firstInvalid.focus();
+            }
+        });
+    </script>
+</body>
+</html>

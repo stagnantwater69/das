@@ -1,0 +1,97 @@
+﻿@model List<WebApplication1.Models.GatePass>
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Admin - Gate Pass Requests";
+}
+
+@section Head {
+    <link href="~/css/admin-list.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Gate Pass Requests</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p class="text-muted text-center">No gate pass requests available.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle shadow-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Department</th>
+                        <th>Staff Type</th>
+                        <th>Vehicle</th>
+                        <th>Status</th>
+                        <th>Submitted At</th>
+                        <th>Select</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var gp in Model.Where(g => g.Status == "Pending"))
+                    {
+                        <tr data-id="@gp.Id">
+                            <td>@gp.FullName</td>
+                            <td>@gp.Department</td>
+                            <td>@gp.StaffType</td>
+                            <td>@gp.VehicleType - @gp.Maker (@gp.VehiclePlateNo)</td>
+                            <td class="status-cell">
+                                <span class="badge bg-warning text-dark">@gp.Status</span>
+                            </td>
+                            <td>@gp.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <input type="radio" name="selected-gatepass" class="select-gatepass" data-gatepass-id="@gp.Id" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+    <!-- Approvers Section -->
+    <form id="approver-form">
+        @Html.AntiForgeryToken()
+
+        <div class="approvers-container mt-5">
+            <div class="approvers-title text-center mb-3"><h5>Authorization Chain</h5></div>
+            <div class="approver-grid d-flex justify-content-between flex-wrap gap-3">
+
+                <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Atty.Al-Shwaid Ishmael">
+                    <div class="status-icon mb-1"></div>
+                    <div class="approver-name fw-bold">Atty.Al-Shwaid Ishmael</div>
+                    <div class="approver-title text-muted mb-2">OSD Director</div>
+                    <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                    <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                </div>
+
+                <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Engr. Jessie Flores">
+                    <div class="status-icon mb-1"></div>
+                    <div class="approver-name fw-bold">Engr. Jessie Flores</div>
+                    <div class="approver-title text-muted mb-2">Building Officer</div>
+                    <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                    <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                </div>
+
+                <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Ofelia G. Maña">
+                    <div class="status-icon mb-1"></div>
+                    <div class="approver-name fw-bold">Ofelia G. Maña</div>
+                    <div class="approver-title text-muted mb-2">Campus Director</div>
+                    <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                    <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                </div>
+
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/js/GatePassList.js" asp-append-version="true"></script>
+}

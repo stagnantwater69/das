@@ -1,0 +1,190 @@
+﻿/* reservation.css */
+
+/* Main container */
+.main-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Section */
+.reservation-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.reservation-header p {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 15px;
+    margin-top: 30px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+/* Form Inputs */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+/* Readonly Fields */
+.readonly-field {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* Textareas */
+textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Info Card */
+.info-card {
+    background-color: #f1f8ff;
+    border-left: 5px solid #007bff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+    .info-card h6 {
+        font-weight: 600;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .info-card ul li {
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+    }
+
+/* Submit Button */
+.btn-submit {
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 25px;
+    border: none;
+    transition: 0.3s;
+}
+
+    .btn-submit:hover {
+        background-color: #0056b3;
+        cursor: pointer;
+    }
+
+/* Invalid Inputs */
+.is-invalid {
+    border-color: #dc3545 !important;
+    background-color: #f8d7da !important;
+}
+
+/* Approvers Section */
+.approvers-container {
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+.approvers-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.approver-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.approver-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    width: 180px;
+    transition: 0.3s;
+}
+
+    .approver-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+.approver-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+}
+
+.approver-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 3px;
+}
+
+.approver-title {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.status-approved {
+    background-color: #28a745;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border-radius: 12px;
+    padding: 3px 8px;
+    display: inline-block;
+}
+
+/* Modal Styling */
+.modal-content {
+    border-radius: 12px;
+    text-align: center;
+}
+
+.modal-header h5 {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.modal-body {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .approver-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}

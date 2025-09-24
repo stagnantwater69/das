@@ -1,0 +1,98 @@
+﻿@model List<WebApplication1.Models.GatePass>
+
+@{
+    Layout = "_LayoutUser";
+    ViewData["Title"] = "My Gate Pass Requests";
+    var username = Context.Session.GetString("Username");
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">My Gate Pass Requests</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p class="text-muted text-center">You have not submitted any gate pass requests yet.</p>
+        <div class="text-center mt-3">
+            <a href="/GatePass/Create" class="btn btn-primary">Submit New Gate Pass</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle shadow-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Department</th>
+                        <th>Staff Type</th>
+                        <th>Vehicle</th>
+                        <th>Status</th>
+                        <th>Submitted At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var gp in Model)
+                    {
+                        <tr>
+                            <td>@gp.FullName</td>
+                            <td>@gp.Department</td>
+                            <td>@gp.StaffType</td>
+                            <td>@gp.VehicleType - @gp.Maker (@gp.VehiclePlateNo)</td>
+                            <td>
+                                @if (gp.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">@gp.Status</span>
+                                }
+                                else if (gp.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">@gp.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@gp.Status</span>
+                                }
+                            </td>
+                            <td>@gp.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@gp.Id" class="btn btn-sm btn-primary me-1">View</a>
+
+                                @if (gp.Status == "Pending" || gp.Status == "Rejected")
+                                {
+                                    <a asp-action="Edit" asp-route-id="@gp.Id" class="btn btn-sm btn-warning me-1">Edit</a>
+
+                                    <form asp-action="Cancel" asp-route-id="@gp.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure you want to cancel this gate pass request?');">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                                else if (gp.Status == "Approved")
+                                {
+                                    <button class="btn btn-sm btn-warning me-1" disabled>Edit</button>
+
+                                    <form asp-action="Cancel" asp-route-id="@gp.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure you want to cancel this approved gate pass?');">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-sm btn-warning me-1" disabled>Edit</button>
+                                    <button class="btn btn-sm btn-danger" disabled>Cancel</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="/GatePass/Create" class="btn btn-primary">Submit New Gate Pass</a>
+        </div>
+    }
+</div>

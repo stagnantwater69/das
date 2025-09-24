@@ -1,0 +1,36 @@
+﻿.approver-card {
+    transition: transform 0.2s;
+    position: relative;
+    z-index: 1;
+}
+
+    .approver-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .approver-card .btn {
+        width: 80px;
+        margin: 2px;
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 10;
+        position: relative;
+    }
+
+        .approver-card .btn:hover {
+            transform: scale(1.05);
+        }
+
+.approver-name {
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.5rem;
+}
+
+.status-icon {
+    margin-left: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}

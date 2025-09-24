@@ -1,0 +1,306 @@
+﻿@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Admin Dashboard - University of Cebu";
+
+    var username = Context.Session.GetString("Username");
+    var role = Context.Session.GetString("Role");
+}
+
+<!-- Add UC-specific CSS -->
+<link rel="stylesheet" href="~/css/AdminIndex.css" />
+
+<div class="uc-dashboard-container">
+    <!-- Header Section -->
+    <div class="uc-header">
+        <div class="uc-logo-section">
+            <div class="uc-logo">
+                <img src="~/images/University-of-Cebu-Logo.jpg" alt="UC Logo" class="logo-img" />
+                <div class="uc-text">
+                    <h1>University of Cebu</h1>
+                    <p>Administration Portal</p>
+                </div>
+            </div>
+        </div>
+
+        @if (username != null && role == "Admin")
+        {
+            <div class="uc-welcome-card">
+                <div class="welcome-content">
+                    <h2>Welcome back, @username</h2>
+                    <p>Manage campus facilities and student services</p>
+                    <div class="admin-badge">@role Access</div>
+                </div>
+                <div class="uc-emblem"></div>
+            </div>
+        }
+    </div>
+
+    <!-- Statistics Overview -->
+    <div class="uc-stats-container">
+        <!-- Reservations -->
+        <div class="stat-card pending-reservations">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="@Model.PendingReservations">@Model.PendingReservations</div>
+                <div class="stat-label">Pending Reservations</div>
+                <div class="stat-sublabel">Facility Bookings</div>
+            </div>
+        </div>
+
+        <div class="stat-card reservations-week">
+            <div class="stat-number" data-target="@Model.TotalSubmittedReservations">
+                @Model.TotalSubmittedReservations
+            </div>
+            <div class="stat-label">Reservations This Week</div>
+            <div class="stat-sublabel">New Bookings</div>
+        </div>
+
+
+        <!-- Gate Pass -->
+        <div class="stat-card gate-requests">
+            <div class="stat-icon">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="@Model.GatePassRequests">@Model.GatePassRequests</div>
+                <div class="stat-label">Pending Gate Passes</div>
+                <div class="stat-sublabel">Visitor Access</div>
+            </div>
+        </div>
+
+        <div class="stat-card gate-today">
+            <div class="stat-icon">
+                <i class="fas fa-id-badge"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="@Model.GatePassToday">@Model.GatePassToday</div>
+                <div class="stat-label">Gate Passes Today</div>
+                <div class="stat-sublabel">Issued Today</div>
+            </div>
+        </div>
+
+        <!-- Lockers -->
+        <div class="stat-card locker-requests">
+            <div class="stat-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="@Model.LockerRequests">@Model.LockerRequests</div>
+                <div class="stat-label">Locker Requests</div>
+                <div class="stat-sublabel">Pending Assignments</div>
+            </div>
+        </div>
+
+        <div class="stat-card locker-available">
+            <div class="stat-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" data-target="@Model.LockerAvailable">@Model.LockerAvailable</div>
+                <div class="stat-label">Available Lockers</div>
+                <div class="stat-sublabel">Ready for Assignment</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main Dashboard Cards -->
+    <div class="uc-main-grid">
+        <!-- Reservations Card -->
+        <div class="uc-service-card reservations-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Activity Reservations</h3>
+                    <p>Manage facility bookings and event scheduling</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.PendingReservations</span>
+                        <span class="mini-label">Pending</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.TotalSubmittedReservations</span>
+                        <span class="mini-label">Submitted</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn approve-btn">
+                        <i class="fas fa-check"></i> Quick Approve
+                    </button>
+                    <button class="quick-btn calendar-btn">
+                        <i class="fas fa-calendar"></i> View Calendar
+                    </button>
+                </div>
+
+                <a asp-controller="Admin" asp-action="List" class="uc-primary-btn">
+                    <i class="fas fa-eye"></i>
+                    View All Reservations
+                </a>
+
+                <!-- New Button for Processed Reservations -->
+                <a asp-controller="Admin" asp-action="ProcessedReservations" class="uc-primary-btn mt-2" style="background-color:#ff6b6b;">
+                    <i class="fas fa-trash-alt"></i>
+                    Manage Processed Reservations
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Gate Pass Card -->
+        <div class="uc-service-card gatepass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-id-badge"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Gate Pass Management</h3>
+                    <p>Process visitor passes and campus access</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.GatePassPending</span>
+                        <span class="mini-label">Pending</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.GatePassToday</span>
+                        <span class="mini-label">Today</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn approve-btn">
+                        <i class="fas fa-stamp"></i> Quick Issue
+                    </button>
+                    <button class="quick-btn print-btn">
+                        <i class="fas fa-print"></i> Print Passes
+                    </button>
+                </div>
+
+                <a asp-controller="Admin" asp-action="GatePassList" class="uc-primary-btn">
+                    <i class="fas fa-eye"></i>
+                    View All Requests
+                </a>
+
+                <!-- ✅ New Button for Processed Gate Passes -->
+                <a asp-controller="Admin" asp-action="ProcessedGatePass"
+                   class="uc-primary-btn mt-2" style="background-color:#ff6b6b;">
+                    <i class="fas fa-trash-alt"></i>
+                    Manage Processed Gate Passes
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Locker Card -->
+        <div class="uc-service-card locker-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="card-title-section">
+                    <h3>Locker Administration</h3>
+                    <p>Assign lockers and manage student storage</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="service-stats">
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.LockerPending</span>
+                        <span class="mini-label">Pending</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="mini-number">@Model.LockerAvailable</span>
+                        <span class="mini-label">Available</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="quick-btn assign-btn">
+                        <i class="fas fa-plus-circle"></i> Assign Locker
+                    </button>
+                    <button class="quick-btn availability-btn">
+                        <i class="fas fa-list-ul"></i> Check Available
+                    </button>
+                </div>
+
+                <a asp-controller="Admin" asp-action="LockerRequestList" class="uc-primary-btn">
+                    <i class="fas fa-eye"></i>
+                    View All Requests
+                </a>
+
+                <!-- ✅ New Button for Processed Lockers -->
+                <a asp-controller="Admin" asp-action="ProcessedLockers"
+                   class="uc-primary-btn mt-2" style="background-color:#ff6b6b;">
+                    <i class="fas fa-trash-alt"></i>
+                    Manage Processed Lockers
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Include Font Awesome for icons -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Animate statistics numbers
+                const statNumbers = document.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-target'));
+                    let current = 0;
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        stat.textContent = Math.floor(current);
+                    }, 30);
+                });
+
+                // Add click animations for cards
+                const serviceCards = document.querySelectorAll('.uc-service-card');
+                serviceCards.forEach(card => {
+                    card.addEventListener('click', function(e) {
+                        if (!e.target.closest('a') && !e.target.closest('button')) {
+                            this.style.transform = 'scale(0.98)';
+                            setTimeout(() => {
+                                this.style.transform = '';
+                            }, 150);
+                        }
+                    });
+                });
+
+                // Quick action button functionality
+                document.querySelectorAll('.quick-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 100);
+
+                        // Add ripple effect
+                        const ripple = document.createElement('span');
+                        ripple.classList.add('ripple');
+                        this.appendChild(ripple);
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 600);
+                    });
+                });
+            });
+        </script>

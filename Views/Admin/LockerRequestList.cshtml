@@ -1,0 +1,86 @@
+﻿@model List<WebApplication1.Models.LockerRequest>
+
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Admin - Locker Requests";
+}
+
+@section Head {
+    <link href="~/css/admin-list.css" rel="stylesheet" asp-append-version="true" />
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Locker Requests</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p class="text-muted text-center">No locker requests available.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle shadow-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Full Name</th>
+                        <th>ID Number</th>
+                        <th>Locker Number</th>
+                        <th>Semester</th>
+                        <th>Contact Number</th>
+                        <th>Status</th>
+                        <th>Date Requested</th>
+                        <th>Select</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var locker in Model.Where(l => l.Status == "Pending"))
+                    {
+                        <tr data-id="@locker.Id">
+                            <td>@locker.Name</td>
+                            <td>@locker.IdNumber</td>
+                            <td>@locker.LockerNumber</td>
+                            <td>@locker.Semester</td>
+                            <td>@locker.ContactNumber</td>
+                            <td class="status-cell">
+                                <span class="badge bg-warning text-dark">@locker.Status</span>
+                            </td>
+                            <td>@locker.DateRequested.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <input type="radio" name="selected-locker" class="select-locker" data-locker-id="@locker.Id" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Approvers Section -->
+    <form id="approver-form">
+        @Html.AntiForgeryToken()
+
+        <div class="approvers-container mt-5">
+            <div class="approvers-title text-center mb-3"><h5>Authorization Chain</h5></div>
+            <div class="approver-grid d-flex justify-content-between flex-wrap gap-3">
+
+                
+
+                <div class="approver-card text-center p-3 border rounded shadow-sm flex-fill" data-approver="Engr. Jessie Flores">
+                    <div class="status-icon mb-1"></div>
+                    <div class="approver-name fw-bold">Engr. Jessie Flores</div>
+                    <div class="approver-title text-muted mb-2">Building Officer</div>
+                    <button type="button" class="btn btn-success btn-sm approve-btn">Approve</button>
+                    <button type="button" class="btn btn-danger btn-sm reject-btn">Reject</button>
+                </div>
+
+             
+
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/js/LockerList.js" asp-append-version="true"></script>
+}

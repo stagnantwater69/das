@@ -1,0 +1,725 @@
+﻿@{
+    ViewData["Title"] = "Home - University of Cebu Portal";
+}
+
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Welcome to
+                    <span class="highlight">University of Cebu</span>
+                    Campus Portal
+                </h1>
+                <p class="hero-description">
+                    Your gateway to seamless campus services. Access reservations, gate passes, locker requests, and manage your student profile all in one place.
+                </p>
+                <div class="hero-actions">
+                    @{
+                        var username = Context.Session.GetString("Username");
+                        var role = Context.Session.GetString("Role");
+                    }
+
+                    @if (username != null)
+                    {
+                        <a asp-controller="Home" asp-action="Index" class="cta-primary">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Go to Dashboard
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="cta-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Get Started
+                        </a>
+                    }
+                    <a href="#services" class="cta-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <img src="~/images/University-of-Cebu-Logo.jpg" alt="UC Logo" class="hero-logo" />
+                        <div class="hero-card-text">
+                            <h3>UC Campus Portal</h3>
+                            <p>Digital Excellence</p>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Services</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Access</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section" id="services">
+    <div class="services-container">
+        <div class="section-header">
+            <h2>Campus Services</h2>
+            <p>Everything you need to manage your campus life efficiently</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon reservations">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Activity Reservations</h3>
+                <p>Book facilities for events, meetings, and academic activities with real-time availability checking.</p>
+                <div class="service-features">
+                    <span class="feature-tag">Real-time</span>
+                    <span class="feature-tag">Easy Booking</span>
+                </div>
+                <a asp-controller="Reservation" asp-action="Create" class="service-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon gatepass">
+                    <i class="fas fa-id-badge"></i>
+                </div>
+                <h3>Gate Pass Requests</h3>
+                <p>Request visitor passes for guests and family members with secure QR code verification.</p>
+                <div class="service-features">
+                    <span class="feature-tag">QR Codes</span>
+                    <span class="feature-tag">Secure</span>
+                </div>
+                <a asp-controller="GatePass" asp-action="Create" class="service-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon locker">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h3>Locker Management</h3>
+                <p>Request and manage your personal storage locker with location tracking and renewal options.</p>
+                <div class="service-features">
+                    <span class="feature-tag">Location Map</span>
+                    <span class="feature-tag">Auto-Renewal</span>
+                </div>
+                <a asp-controller="LockerRequest" asp-action="Create" class="service-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon student">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Student Portal</h3>
+                <p>Manage your student information, view academic records, and access personalized services.</p>
+                <div class="service-features">
+                    <span class="feature-tag">Profile</span>
+                    <span class="feature-tag">Records</span>
+                </div>
+                <a asp-controller="Student" asp-action="Create" class="service-link">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="features-container">
+        <div class="features-content">
+            <div class="features-text">
+                <h2>Why Choose UC Campus Portal?</h2>
+                <p>Experience the future of campus management with our comprehensive digital platform designed for modern university life.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Mobile Responsive</h4>
+                            <p>Access all services seamlessly from any device, anywhere on campus.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Real-time Updates</h4>
+                            <p>Get instant notifications and live status updates for all your requests.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Secure & Private</h4>
+                            <p>Your data is protected with enterprise-level security and privacy measures.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>24/7 Support</h4>
+                            <p>Get help whenever you need it with our round-the-clock support system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-visual">
+                <div class="feature-showcase">
+                    <div class="showcase-item active">
+                        <div class="showcase-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Quick Reservation</span>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                            <p>Processing your request...</p>
+                        </div>
+                    </div>
+
+                    <div class="showcase-item">
+                        <div class="showcase-header">
+                            <i class="fas fa-bell"></i>
+                            <span>Instant Notifications</span>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="notification-badge">3</div>
+                            <p>New updates available</p>
+                        </div>
+                    </div>
+
+                    <div class="showcase-item">
+                        <div class="showcase-header">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Activity Dashboard</span>
+                        </div>
+                        <div class="showcase-content">
+                            <div class="mini-chart">
+                                <div class="chart-bar" style="height: 60%;"></div>
+                                <div class="chart-bar" style="height: 80%;"></div>
+                                <div class="chart-bar" style="height: 45%;"></div>
+                                <div class="chart-bar" style="height: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="about-container">
+        <div class="section-header">
+            <h2>About University of Cebu</h2>
+            <p>Discover our commitment to educational excellence and innovation</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <div class="about-story">
+                    <h3>Our Story</h3>
+                    <p>Founded with a vision to provide quality education and innovative learning experiences, University of Cebu has been at the forefront of educational excellence. Our campus portal represents our commitment to modernizing education through technology.</p>
+
+                    <p>We believe in empowering our students with the tools they need to succeed in an increasingly digital world. Our integrated campus management system streamlines administrative processes while enhancing the overall student experience.</p>
+                </div>
+
+                <div class="about-values">
+                    <h3>Our Values</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Excellence</h4>
+                                <p>Committed to the highest standards in education and service delivery.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Innovation</h4>
+                                <p>Embracing new technologies and methodologies to enhance learning.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Community</h4>
+                                <p>Building strong relationships within our academic community.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Global Vision</h4>
+                                <p>Preparing students for success in an interconnected world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15,000+</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Faculty Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Programs Offered</div>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <h4>Our Mission</h4>
+                    <p>"To provide quality education that develops competent, ethical, and globally competitive graduates who contribute meaningfully to society through innovation, service, and lifelong learning."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="about-container">
+        <div class="section-header">
+            <h2>About University of Cebu</h2>
+            <p>Discover our commitment to educational excellence and innovation</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <div class="about-story">
+                    <h3>Our Story</h3>
+                    <p>Founded with a vision to provide quality education and innovative learning experiences, University of Cebu has been at the forefront of educational excellence. Our campus portal represents our commitment to modernizing education through technology.</p>
+
+                    <p>We believe in empowering our students with the tools they need to succeed in an increasingly digital world. Our integrated campus management system streamlines administrative processes while enhancing the overall student experience.</p>
+                </div>
+
+                <div class="about-values">
+                    <h3>Our Values</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Excellence</h4>
+                                <p>Committed to the highest standards in education and service delivery.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Innovation</h4>
+                                <p>Embracing new technologies and methodologies to enhance learning.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Community</h4>
+                                <p>Building strong relationships within our academic community.</p>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="value-content">
+                                <h4>Global Vision</h4>
+                                <p>Preparing students for success in an interconnected world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-stats">
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15,000+</div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Faculty Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Programs Offered</div>
+                    </div>
+                </div>
+
+                <div class="mission-card">
+                    <h4>Our Mission</h4>
+                    <p>"To provide quality education that develops competent, ethical, and globally competitive graduates who contribute meaningfully to society through innovation, service, and lifelong learning."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="contact-container">
+        <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>We're here to help and answer any questions you might have</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Visit Us</h4>
+                        <p>
+                            University of Cebu<br>
+                            Cebu City, Philippines 6000<br>
+                            Main Campus
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Call Us</h4>
+                        <p>
+                            Main Line: (032) 123-4567<br>
+                            Student Services: (032) 123-4568<br>
+                            IT Support: (032) 123-4569
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email Us</h4>
+                        <p>
+                            General: info@uc.edu.ph<br>
+                            Student Support: support@uc.edu.ph<br>
+                            IT Help: ithelp@uc.edu.ph
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Office Hours</h4>
+                        <p>
+                            Monday - Friday: 8:00 AM - 5:00 PM<br>
+                            Saturday: 8:00 AM - 12:00 PM<br>
+                            Sunday: Closed
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-card">
+                    <h3>Send us a Message</h3>
+                    <p>Have questions about our services? We'd love to hear from you.</p>
+
+                    <form class="contact-form-fields" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="services">Campus Services</option>
+                                <option value="admissions">Admissions</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for updates and announcements
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="form-success" id="formSuccess" style="display: none;">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Message Sent Successfully!</h4>
+                        <p>Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <div class="faq-container">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers to common questions about UC Campus Portal</p>
+        </div>
+
+        <div class="faq-content">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>How do I access the campus portal?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>You can access the portal using your student credentials. If you're a new student, your account will be activated once you complete your enrollment. For login issues, contact our IT support team.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Can I cancel or modify my reservations?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can cancel or modify reservations up to 24 hours before the scheduled time. Simply go to your dashboard, find the reservation, and use the modify or cancel options.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>How long does it take to process gate pass requests?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Gate pass requests are typically processed within 2-4 hours during business days. For urgent requests, you can contact the security office directly.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Is the portal available 24/7?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, the portal is available 24/7 for your convenience. However, some services may have specific processing hours. Check individual service pages for details.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>What should I do if I forget my password?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Click on the "Forgot Password" link on the login page. You'll receive a password reset email within a few minutes. If you don't receive it, check your spam folder or contact IT support.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Can I use the portal on my mobile device?</h4>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! The portal is fully responsive and works seamlessly on smartphones, tablets, and desktop computers. You can access all features from any device.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // FAQ accordion functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentNode;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        });
+    });
+
+    // Contact form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Show success message
+        this.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+
+        // Reset form after a delay
+        setTimeout(() => {
+            this.reset();
+            this.style.display = 'block';
+            document.getElementById('formSuccess').style.display = 'none';
+        }, 5000);
+    });
+
+    // Smooth animations for service cards
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe service cards and other elements
+    document.querySelectorAll('.service-card, .feature-item, .value-item, .contact-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Counter animation for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+            let count = 0;
+            const increment = target / 100;
+            const suffix = counter.textContent.replace(/[\d,]/g, '');
+
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    counter.textContent = target.toLocaleString() + suffix;
+                    clearInterval(timer);
+                } else {
+                    counter.textContent = Math.floor(count).toLocaleString() + suffix;
+                }
+            }, 20);
+        });
+    }
+
+    // Trigger counter animation when stats come into view
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.hero-stats, .stats-card').forEach(el => {
+        statsObserver.observe(el);
+    });
+</script>
